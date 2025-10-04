@@ -77,6 +77,10 @@ fun gpaappFun(navController: NavController) {
             Text(btnLabel)
         }
 
+        // added per ToDo 10: simple navigation button without changing structure
+        Button(onClick = { navController.navigate("first_screen") }) {
+            Text("Back to Home")
+        }
 
         if (gpa.isNotEmpty()) {
             Text(text = "GPA: $gpa")
@@ -91,4 +95,3 @@ fun calGPA(grade1: String, grade2: String, grade3: String): Double {
     val grades = listOf(grade1.toDouble(), grade2.toDouble(), grade3.toDouble())
     return grades.average()
 }
-
