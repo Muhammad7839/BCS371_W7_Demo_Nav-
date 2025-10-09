@@ -51,56 +51,66 @@ class MainActivity2 : ComponentActivity() {
 
 @Composable
 fun BasicOperations(name: String, modifier: Modifier = Modifier) {
-    val  context = LocalContext.current
+    val context = LocalContext.current
+    var buttonsEnabled by remember { mutableStateOf(true) }
 
     Column {
         Spacer(modifier = Modifier.padding(50.dp))
-        Button( onClick = {
-            val newInt = Intent(Intent.ACTION_VIEW)
-            newInt.setData(Uri.parse("geo:0,0?q=Farmingdale State College, NY"))
-            context.startActivity(newInt)
-        },
-            modifier= Modifier.padding(start = 40.dp, end = 40.dp)) {
-            Icon( imageVector = Icons.Default.LocationOn, contentDescription = "Location")
-            Text("Show me  Farmingdale")
-        }
-        HorizontalDivider(thickness = DividerDefaults.Thickness)
 
-        Button( onClick = {
-            val newInt = Intent(Intent.ACTION_VIEW)
-            // ToDo 1: create implicit intent to open a web page or call a phone number
-            context.startActivity(newInt)
-        },
-            modifier= Modifier.padding(start = 40.dp, end = 40.dp)) {
-            Icon( imageVector = Icons.Default.Phone, contentDescription = "Phone")
-            Text("Call Me")
+        Button(
+            onClick = {
+                val newInt = Intent(Intent.ACTION_VIEW)
+                newInt.setData(Uri.parse("geo:0,0?q=Farmingdale State College, NY"))
+                context.startActivity(newInt)
+            },
+            enabled = buttonsEnabled,
+            modifier = Modifier.padding(start = 40.dp, end = 40.dp)
+        ) {
+            Icon(imageVector = Icons.Default.LocationOn, contentDescription = "Location")
+            Text("Show me  Farmingdale", modifier = Modifier.padding(start = 10.dp))
         }
 
         HorizontalDivider(thickness = DividerDefaults.Thickness)
 
-        Button( onClick = {
-            // ToDo 2: create explicit intent to open a new activity
-            
-        },
-            modifier= Modifier.padding(start = 40.dp, end = 40.dp)) {
-            Icon( imageVector = Icons.Default.Info, contentDescription = "Phone")
-            Text("Go To activity 2")
+        Button(
+            onClick = {
+                // ToDo 1: implicit intent to dial
+                val i = Intent(Intent.ACTION_DIAL, Uri.parse("tel:5165551234"))
+                context.startActivity(i)
+            },
+            enabled = buttonsEnabled,
+            modifier = Modifier.padding(start = 40.dp, end = 40.dp)
+        ) {
+            Icon(imageVector = Icons.Default.Phone, contentDescription = "Phone")
+            Text("Call Me", modifier = Modifier.padding(start = 10.dp))
         }
 
-        // ToDo 3: Change the spacing between the icons and text to be 10dp
-        // ToDo 4: Add a horizontal divider between the buttons
+        HorizontalDivider(thickness = DividerDefaults.Thickness)
 
+        Button(
+            onClick = {
+                // ToDo 2: explicit intent to an existing activity
+                val intent = Intent(context, MainActivity::class.java)
+                context.startActivity(intent)
+            },
+            enabled = buttonsEnabled,
+            modifier = Modifier.padding(start = 40.dp, end = 40.dp)
+        ) {
+            Icon(imageVector = Icons.Default.Info, contentDescription = "Phone")
+            Text("Go To activity 2", modifier = Modifier.padding(start = 10.dp))
+        }
 
-        // ToDo 5: This switch is not working fix it
+        // ToDo 4: divider between buttons
+        HorizontalDivider(thickness = DividerDefaults.Thickness)
+
+        // ToDo 5: make the switch actually toggle
         Switch(
-            checked = true,
-            onCheckedChange = {  },
+            checked = buttonsEnabled,
+            onCheckedChange = { buttonsEnabled = it },
             modifier = Modifier.padding(10.dp),
         )
-        // ToDo 6: when the switch is off, disable the buttons
+        // ToDo 6: disable buttons when switch is off (done via enabled = buttonsEnabled above)
     }
-
-
 }
 
 @Preview(showBackground = true)
